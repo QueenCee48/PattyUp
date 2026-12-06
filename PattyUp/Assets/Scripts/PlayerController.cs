@@ -105,7 +105,7 @@ public class PlayerController : MonoBehaviour
                             multiplier++;
                         }
 
-                        score += 100 * multiplier;
+                        score += 15 * order.Length * multiplier;
 
                         if (currentStreak > longestStreak)
                         {
