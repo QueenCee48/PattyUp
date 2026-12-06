@@ -14,7 +14,7 @@ public class ScreenCtrlr : MonoBehaviour
     public Text accuracyText;
     public Text endlessScoreText;
     public Text endlessAccuracyText;
-    public Text streakText;
+    public Text longestStreakText;
     public Text survivalTimeText;
     public Text replayBtnText;
     public Image replayBtnImg;
@@ -154,8 +154,8 @@ public class ScreenCtrlr : MonoBehaviour
             endlessScoreText.enabled = true;
             endlessScoreText.text = "Score: " + playerController.score;
             endlessAccuracyText.enabled = true;
-            streakText.enabled = true;
-            streakText.text = "Longest Streak: " + playerController.longestStreak;
+            longestStreakText.enabled = true;
+            longestStreakText.text = "Longest Streak: " + playerController.longestStreak;
             survivalTimeText.enabled = true;
             survivalTimeText.text = "Survival Time: " + Mathf.FloorToInt(playerController.timer) + "s";
         }
@@ -190,8 +190,8 @@ public class ScreenCtrlr : MonoBehaviour
             endlessScoreText.text = "";
             endlessAccuracyText.enabled = false;
             endlessAccuracyText.text = "";
-            streakText.enabled = false;
-            streakText.text = "";
+            longestStreakText.enabled = false;
+            longestStreakText.text = "";
             survivalTimeText.enabled = false;
             survivalTimeText.text = "";
         }

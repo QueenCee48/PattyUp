@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -10,6 +11,9 @@ public class PlayerController : MonoBehaviour
     public GameObject[] hearts;
     public Text timerText;
     public Text scoreText;
+    public Text streakText;
+    public Text multiplierPopUpText;
+    public Image multiplierPopUpImg;
     public OrderController orderController;
     public BurgerController burgerController;
     public ScreenCtrlr screenCtrlr;
@@ -49,6 +53,7 @@ public class PlayerController : MonoBehaviour
     public int currentStreak;
     public int longestStreak;
     public int multiplier = 1;
+    public float multTimer;
 
     // Start is called before the first frame update
     void Start()
@@ -60,6 +65,9 @@ public class PlayerController : MonoBehaviour
         {
             heartImages[i] = hearts[i].GetComponent<RawImage>();
         }
+
+        multiplierPopUpText.enabled = false;
+        multiplierPopUpImg.enabled = false;
 
         heartsRemaining = hearts.Length;
         timerText.text = "Timer: " + Mathf.CeilToInt(timer);
@@ -74,6 +82,18 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        if (gameMode == "classic") 
+        {
+            streakText.enabled = false;
+            timerText.enabled = true;
+        }
+        else if (gameMode == "endless")
+        {
+            timerText.enabled = false;
+            streakText.enabled = true;
+        }
+
         handleTimer();
 
         if (!gameOver)
@@ -103,7 +123,11 @@ public class PlayerController : MonoBehaviour
                         if (currentStreak % 5 == 0 && multiplier < 5)
                         {
                             multiplier++;
-                        }
+                            multiplierPopUpText.text = "x" + multiplier;
+                            multTimer = 3f;
+                            multiplierPopUpText.enabled = true;
+                            multiplierPopUpImg.enabled = true;
+                        }    
 
                         score += 15 * order.Length * multiplier;
 
@@ -111,6 +135,8 @@ public class PlayerController : MonoBehaviour
                         {
                             longestStreak = currentStreak;
                         }
+
+                        streakText.text = "Streak: " + currentStreak;
                     }
                     
                     scoreText.text = "Score: " + score;
@@ -130,6 +156,9 @@ public class PlayerController : MonoBehaviour
                     {
                         currentStreak = 0;
                         multiplier = 1;
+
+                        streakText.text = "Streak: " + currentStreak;
+                        multiplierPopUpText.text = "";
                     }
 
                     if (heartsRemaining == 0)
@@ -137,10 +166,21 @@ public class PlayerController : MonoBehaviour
                         GameOver();
                     }
                 }
+
                 accuracy = (float)correctOrders / totalOrders * 100f;
                 screenCtrlr.accuracyText.text = "Accuracy: " + Mathf.FloorToInt(accuracy) + "%";
                 screenCtrlr.endlessAccuracyText.text = "Accuracy: " + Mathf.FloorToInt(accuracy) + "%";
             }
+        }
+
+        if (multiplierPopUpText.enabled == true && multTimer > 0f)
+        {
+            multTimer -= Time.deltaTime;
+        }
+        else
+        {
+            multiplierPopUpText.enabled = false;
+            multiplierPopUpImg.enabled = false;
         }
     }
 
@@ -184,6 +224,7 @@ public class PlayerController : MonoBehaviour
     {
         if (gameMode == "classic") 
         {
+
             timer -= Time.deltaTime;
             timerText.text = "Timer: " + Mathf.CeilToInt(timer);
 
@@ -203,7 +244,6 @@ public class PlayerController : MonoBehaviour
         else if (gameMode == "endless")
         {
             timer += Time.deltaTime;
-            timerText.enabled = false;
         }
     }
 
@@ -219,6 +259,7 @@ public class PlayerController : MonoBehaviour
         longestStreak = 0;
         multiplier = 1;
         scoreText.text = "Score: 0";
+        streakText.text = "Streak: 0";
 
         gameOver = false;
 
