@@ -28,6 +28,7 @@ public class ScreenCtrlr : MonoBehaviour
     public Text instructionTitle;
     public Text instructionText;
     public Text hintText;
+    public Text orderText;
 
     public Image classicBtnImg;
     public Text classicBtnTxt;
@@ -82,6 +83,7 @@ public class ScreenCtrlr : MonoBehaviour
         playBtnImg.enabled = true;
         creditText.enabled = true;
         startPanel.enabled = true;
+        orderText.enabled = false;
         startScreenOn = true;
         Time.timeScale = 0;
 
@@ -111,6 +113,7 @@ public class ScreenCtrlr : MonoBehaviour
         classicBtnTxt.enabled = true;
         endlessBtnImg.enabled = true;
         endlessBtnTxt.enabled = true;
+        orderText.enabled = false;
         Time.timeScale = 0;
 
         gameOverScreenOn = false;
@@ -129,6 +132,7 @@ public class ScreenCtrlr : MonoBehaviour
         classicBtnTxt.enabled = false;
         endlessBtnImg.enabled = false;
         endlessBtnTxt.enabled = false;
+        orderText.enabled = true;
 
         Time.timeScale = 1;
         playerController.bgMusic.volume = 0.25f;

@@ -1621,6 +1621,7 @@ MonoBehaviour:
   instructionTitle: {fileID: 1525395227}
   instructionText: {fileID: 496064398}
   hintText: {fileID: 617569367}
+  orderText: {fileID: 1913729924}
   classicBtnImg: {fileID: 1066807357}
   classicBtnTxt: {fileID: 1362309867}
   endlessBtnImg: {fileID: 1959044197}
